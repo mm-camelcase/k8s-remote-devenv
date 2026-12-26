@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 402" width="560" height="402" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif">
+<title id="t">How the remote development environment works</title>
+<desc id="d">A project repo holds a devfile that names the workspace image, the endpoints and the commands. A one-click link opens it in Eclipse Che on OpenShift, which starts one workspace pod for each developer, in that developer&#x27;s own namespace. The pod runs a devenv container from the workspace image built from ubi9/dockerfile, and a postgresql container in the same workspace. The developer reaches the workspace from a browser IDE, with only a browser, or from a local IDE, VS Code with Dev Containers, over oc port-forward.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b3a99d"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 0 5 10 10z" fill="#b3a99d"/></marker>
+<style>
+.l{font-size:11px;font-weight:600;letter-spacing:1.4px;fill:#b3a99d}
+.t{font-size:16px;font-weight:600;fill:#f4efe8}
+.n{font-size:12.5px;fill:#b3a99d}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12.5px;font-weight:600;fill:#ff8a5c}
+.w{font-size:11.5px;font-weight:600;fill:#ff8a5c}
+</style>
+</defs>
+<rect x="1" y="1" width="558" height="400" rx="14" fill="#16130f" stroke="#3a332c" stroke-width="2"/>
+<rect x="100" y="18" width="360" height="58" rx="10" fill="#221c17" stroke="#3a332c"/>
+<text class="l" x="118" y="40">PROJECT REPO</text>
+<text class="t" x="118" y="63">devfile.yaml</text>
+<text class="n" x="442" y="63" text-anchor="end">image, endpoints, commands</text>
+<line x1="280" y1="78" x2="280" y2="102" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="w" x="292" y="95">one-click link</text>
+<rect x="20" y="106" width="520" height="184" rx="12" fill="#1c1814" stroke="#4a4037"/>
+<circle cx="42" cy="128" r="4.5" fill="#ff8a5c"/>
+<text class="l" x="54" y="132">ECLIPSE CHE ON OPENSHIFT</text>
+<text class="n" x="522" y="132" text-anchor="end">one namespace per developer</text>
+<rect x="36" y="146" width="237" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="50" y="172">devenv container</text>
+<text class="n" x="50" y="193">workspace image</text>
+<text class="n" x="50" y="211">from ubi9/dockerfile</text>
+<rect x="287" y="146" width="237" height="82" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="301" y="172">postgresql</text>
+<text class="n" x="301" y="193">a container in</text>
+<text class="n" x="301" y="211">the same workspace</text>
+<rect x="36" y="240" width="488" height="34" rx="8" fill="none" stroke="#3a332c" stroke-dasharray="3 4"/>
+<text class="n" x="50" y="262">One workspace pod for each developer</text>
+<line x1="280" y1="296" x2="280" y2="316" stroke="#b3a99d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#b)"/>
+<text class="w" x="292" y="309">browser, or oc port-forward</text>
+<rect x="20" y="320" width="253" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="34" y="346">Browser IDE</text>
+<text class="n" x="34" y="367">with only a browser</text>
+<rect x="287" y="320" width="253" height="64" rx="9" fill="#221c17" stroke="#3a332c"/>
+<text class="t" x="301" y="346">Local IDE</text>
+<text class="n" x="301" y="367">VS Code, Dev Containers</text>
+</svg>
