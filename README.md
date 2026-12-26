@@ -1,18 +1,23 @@
-# Remote Development Environment
+<h1 align="center">Remote Development Environment</h1>
 
-A remote Kubernetes development environment backed by [Eclipse Che](https://eclipse.dev/che/). Each developer gets their own workspace pod on the cluster and works in it from a browser IDE or a local IDE.
+<p align="center">
+  <strong>A workspace pod on the cluster for each developer.</strong><br>
+  A remote Kubernetes development environment backed by <a href="https://eclipse.dev/che/">Eclipse Che</a>. Each developer works in their own pod from a browser IDE or a local IDE.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Write-up of an example on OpenShift Dev Spaces, with the workspace image it uses. See [Limits](#limits). |
-| **Stack** | Eclipse Che on OpenShift, devfile, Docker, a `ubi9` workspace image with Java 17, Gradle and Maven |
-| **Run it** | Open the [example workspace](#run-it) with one click. It needs a Developer Sandbox account for Red Hat OpenShift. |
-| **Check it** | `bash -n ubi9/entrypoint.sh`. Syntax only. |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <img alt="Eclipse Che" src="https://img.shields.io/badge/Eclipse_Che-525C86?logo=eclipseche&logoColor=white">
+  <img alt="OpenShift" src="https://img.shields.io/badge/OpenShift-EE0000?logo=redhatopenshift&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white">
+</p>
 
-> [!NOTE]
-> This repo holds the write-up and the workspace image. The devfile and the demo service are in [user-service](https://github.com/mm-camelcase/user-service/tree/che), on its `che` branch.
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#local-ide">Local IDE</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
 
 <p align="center">
   <picture>
@@ -20,6 +25,10 @@ A remote Kubernetes development environment backed by [Eclipse Che](https://ecli
     <img src="docs/readme/overview-light.svg" width="560" alt="Diagram: A project repo holds a devfile that names the workspace image, the endpoints and the commands. A one-click link opens it in Eclipse Che on OpenShift, which starts one workspace pod for each developer, in that developer's own namespace. The pod runs a devenv container from the workspace image built from ubi9/dockerfile, and a postgresql container in the same workspace. The developer reaches the workspace from a browser IDE, with only a browser, or from a local IDE, VS Code with Dev Containers, over oc port-forward.">
   </picture>
 </p>
+
+**Status:** write-up of an example on OpenShift Dev Spaces, with the workspace image it uses. This repo holds the write-up and the image. The devfile and the demo service are in [user-service](https://github.com/mm-camelcase/user-service/tree/che), on its `che` branch. See [Limits](#limits).
+
+**Stack:** Eclipse Che on OpenShift, devfile, Docker, a `ubi9` workspace image with Java 17, Gradle and Maven.
 
 ## What it shows
 
