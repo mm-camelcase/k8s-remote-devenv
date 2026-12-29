@@ -145,7 +145,7 @@ The browser IDE configures these from the [devfile configs](https://github.com/m
 - **Half of the example is in another repo.** The devfile and the demo service are in `user-service`, on its `che` branch. This page links to line numbers in that devfile. Those links go stale if the devfile changes.
 - **No shared namespace.** The architecture picture shows shared services in a shared namespace. This example does not set one up.
 - **OpenShift only.** A deployment on another Kubernetes cluster with Eclipse Che is not shown here.
-- **The image build is not pinned.** `ubi9/dockerfile` pipes an install script from the network into `bash`, and builds on a base image tag that moves.
+- **The image build is only partly pinned.** `ubi9/dockerfile` pins the base image by digest, the SDKMAN installer by SHA-256 and the tools by version. The archives that the installer and SDKMAN download have no hash in this repo.
 - **`ubi9/containers.conf` is not used.** The dockerfile does not copy it into the image today.
 - **No tests.** The check reads `ubi9/entrypoint.sh` for syntax errors and starts nothing.
 
