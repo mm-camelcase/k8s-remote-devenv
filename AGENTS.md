@@ -26,7 +26,7 @@ A write-up of a remote development environment on Eclipse Che and OpenShift Dev 
 - The README links to line numbers in that devfile. If the devfile changes, those links go stale. Check them when you touch the README.
 - Never paste a real `oc login` token, cluster address or account name. The README shows the token masked. Keep it that way.
 - Screenshots go in `assets/images/`. Before you add one, check that it shows no token, account name or cluster address.
-- Today `ubi9/dockerfile` pipes an install script from the network into `bash`, and builds on a base image tag that moves. Do not copy either pattern into new steps.
+- `ubi9/dockerfile` pins the base image by digest and checks the SDKMAN installer against a SHA-256 before it runs it. Do not add a step that pipes a script from the network into `bash`, or that builds on a tag that moves.
 - The portfolio at camelcase.club links to this repo by name and describes it. Ask before a rename, an archive, or a change to what the repo is.
 
 ## Done means

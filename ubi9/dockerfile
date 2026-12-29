@@ -2,8 +2,11 @@
 
 # syntax=docker/dockerfile:1.3-labs
 
-# updateBaseImages.sh can't operate on SHA-based tags as they're not date-based or semver-sequential, and therefore cannot be ordered
-FROM quay.io/dkwon17/base-developer-image:ubi9-latest
+# The ubi9-latest tag moves, so the base image is pinned by digest. Docker uses the digest,
+# and the tag is kept for the reader. Nothing in this repo moves the pin. To move it, run
+#   docker buildx imagetools inspect quay.io/dkwon17/base-developer-image:ubi9-latest
+# and copy the Digest value into the line below.
+FROM quay.io/dkwon17/base-developer-image:ubi9-latest@sha256:15f054e35aa2d3882cb4fc08d56e89c64558bfedd47dc119274eb221c23d6324
 
 USER 0
 
@@ -11,15 +14,24 @@ USER 0
 ENV HOME=/home/tooling
 
 # Java
-RUN curl -fsSL "https://get.sdkman.io/?rcupdate=false" | bash \
+# The SDKMAN installer is downloaded, checked against this SHA-256, and only then run.
+# SDKMAN has no documented way to ask for an older installer, so the build stops when
+# SDKMAN publishes a new one. That is the point of the pin. To move it, run
+#   curl -fsSL "https://get.sdkman.io/?rcupdate=false" -o sdkman-install.sh
+# read the new script, then put the output of `sha256sum sdkman-install.sh` here.
+ARG SDKMAN_INSTALLER_SHA256=26ab700709ba5ed8eff1ec0e303da57ff4c4124b3508594baea171f76438c37b
+RUN curl -fsSL "https://get.sdkman.io/?rcupdate=false" -o /tmp/sdkman-install.sh \
+    && echo "${SDKMAN_INSTALLER_SHA256}  /tmp/sdkman-install.sh" | sha256sum -c - \
+    && bash /tmp/sdkman-install.sh \
+    && rm /tmp/sdkman-install.sh \
     && bash -c ". /home/tooling/.sdkman/bin/sdkman-init.sh \
              && sed -i "s/sdkman_auto_answer=false/sdkman_auto_answer=true/g" /home/tooling/.sdkman/etc/config \
              && sed -i "s/sdkman_auto_env=false/sdkman_auto_env=true/g" /home/tooling/.sdkman/etc/config \
              && sdk install java 17.0.10-tem \
              && sdk default java 17.0.10-tem \
-             && sdk install gradle \
-             && sdk install maven \
-             && sdk install jbang \
+             && sdk install gradle 9.9.4 \
+             && sdk install maven 3.10.3 \
+             && sdk install jbang 0.145.0 \
              && sdk flush archives \
              && sdk flush temp" \
          && chgrp -R 0 /home/tooling && chmod -R g=u /home/tooling
