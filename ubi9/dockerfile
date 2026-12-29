@@ -39,8 +39,6 @@ ENV GRADLE_HOME="/home/tooling/.sdkman/candidates/gradle/current"
 ENV JAVA_HOME="/home/tooling/.sdkman/candidates/java/current"
 ENV MAVEN_HOME="/home/tooling/.sdkman/candidates/maven/current"
 
-ENV GRAALVM_HOME=/home/tooling/.sdkman/candidates/java/23.1.2.r21-mandrel
-
 ENV PATH="/home/tooling/.krew/bin:$PATH"
 ENV PATH="/home/tooling/.sdkman/candidates/maven/current/bin:$PATH"
 ENV PATH="/home/tooling/.sdkman/candidates/java/current/bin:$PATH"
