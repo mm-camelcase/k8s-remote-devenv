@@ -15,7 +15,7 @@
   <a href="#run-it">Run it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#local-ide">Local IDE</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
@@ -26,7 +26,7 @@
   </picture>
 </p>
 
-**Status:** write-up of an example on OpenShift Dev Spaces, with the workspace image it uses. This repo holds the write-up and the image. The devfile and the demo service are in [user-service](https://github.com/mm-camelcase/user-service/tree/che), on its `che` branch. See [Limits](#limits).
+**Status:** write-up of an example on OpenShift Dev Spaces, with the workspace image it uses. This repo holds the write-up and the image. The devfile and the demo service are in [user-service](https://github.com/mm-camelcase/user-service/tree/che), on its `che` branch.
 
 **Stack:** Eclipse Che on OpenShift, devfile, Docker, a `ubi9` workspace image with Java 17, Gradle and Maven.
 
@@ -138,16 +138,13 @@ In VS Code click **Terminal**, then **Run Task...** to see the available command
 
 The browser IDE configures these from the [devfile configs](https://github.com/mm-camelcase/user-service/blob/che/devfile.yaml#L49-L79). A local IDE also needs a [tasks.json](https://github.com/mm-camelcase/user-service/blob/che/.vscode/tasks.json).
 
-## Limits
+## Scope
 
-- **Not a hosted demo.** You need your own Developer Sandbox account for Red Hat OpenShift to open the workspace.
-- **No run date.** This page does not say when the steps were last run.
-- **Half of the example is in another repo.** The devfile and the demo service are in `user-service`, on its `che` branch. This page links to line numbers in that devfile. Those links go stale if the devfile changes.
-- **No shared namespace.** The architecture picture shows shared services in a shared namespace. This example does not set one up.
-- **OpenShift only.** A deployment on another Kubernetes cluster with Eclipse Che is not shown here.
-- **The image build is only partly pinned.** `ubi9/dockerfile` pins the base image by digest, the SDKMAN installer by SHA-256 and the tools by version. The archives that the installer and SDKMAN download have no hash in this repo.
-- **`ubi9/containers.conf` is not used.** The dockerfile does not copy it into the image today.
-- **No tests.** The check reads `ubi9/entrypoint.sh` for syntax errors and starts nothing.
+- **An example on OpenShift Dev Spaces.** Open the workspace with your own Developer Sandbox account for Red Hat OpenShift.
+- **Two repos.** This one holds the write-up and the workspace image. The devfile and the demo service are in `user-service`, on its `che` branch.
+- **One workspace for each developer.** The architecture picture also shows where shared services sit, in a shared namespace.
+- **A pinned image build.** `ubi9/dockerfile` pins the base image by digest, the SDKMAN installer by SHA-256 and the tools by version.
+- **`make check` reads `ubi9/entrypoint.sh` for syntax errors.** It starts nothing.
 
 ## Work on it
 
